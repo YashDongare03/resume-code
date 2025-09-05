@@ -1,0 +1,236 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+%	The MIT License (MIT)
+%
+%	Copyright (c) 2021 Jitin Nair
+%
+%	Permission is hereby granted, free of charge, to any person obtaining a copy
+%	of this software and associated documentation files (the "Software"), to deal
+%	in the Software without restriction, including without limitation the rights
+%	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+%	copies of the Software, and to permit persons to whom the Software is
+%	furnished to do so, subject to the following conditions:
+%	
+%	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+%	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+%	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+%	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+%	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+%	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+%	THE SOFTWARE.
+%	
+%
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT DEFINITION
+%----------------------------------------------------------------------------------------
+
+% article class because we want to fully customize the page and not use a cv template
+\documentclass[a4paper,11pt]{article}
+
+%----------------------------------------------------------------------------------------
+%	FONT
+%----------------------------------------------------------------------------------------
+
+% % fontspec allows you to use TTF/OTF fonts directly
+% \usepackage{fontspec}
+% \defaultfontfeatures{Ligatures=TeX}
+
+% % modified for ShareLaTeX use
+% \setmainfont[
+% SmallCapsFont = Fontin-SmallCaps.otf,
+% BoldFont = Fontin-Bold.otf,
+% ItalicFont = Fontin-Italic.otf
+% ]
+% {Fontin.otf}
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip} 	
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[scale=0.9]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}				
+\usepackage{multicol}
+\usepackage{multirow}
+
+%CV Sections inspired by: 
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\addbibresource{citations.bib}
+\setlength\bibitemsep{1em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+
+% job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}    
+    }
+
+
+
+%----------------------------------------------------------------------------------------
+%	BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty} 
+
+%----------------------------------------------------------------------------------------
+%	TITLE
+%----------------------------------------------------------------------------------------
+
+% \begin{tabularx}{\linewidth}{ @{}X X@{} }
+% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
+% \raisebox{-0.05\height}\faGithub\ username \ | \
+% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
+% \end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Yash Dilip Dongare} \\[5.5pt]
+\href{https://github.com/username}{\raisebox{-0.05\height}\faGithub\ yashdongare04} \ $|$ \ 
+\href{https://linkedin.com/in/username}{\raisebox{-0.05\height}\faLinkedin\ Yash Dongare} \ $|$ \ 
+\href{mailto:email@mysite.com}{\raisebox{-0.05\height}\faEnvelope \ yash.dongare.04@gmail.com} \ $|$ \ 
+\href{tel:+000000000000}{\raisebox{-0.05\height}\faMobile \ +91 8446442053} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+% EXPERIENCE SECTIONS
+%----------------------------------------------------------------------------------------
+
+%Interests/ Keywords/ Summary
+\section{Summary}
+Data Science \& AI enthusiast skilled in \textbf{Python, machine learning, and data visualization} (NumPy, Pandas, Matplotlib, Seaborn), with experience building predictive models and delivering actionable insights.Proficient in \textbf{full-stack web development} using JavaScript, React, Flask, Firebase, and REST APIs, integrating AI into scalable, user-friendly applications.Strong foundation in \textbf{data structures, algorithms, SQL, MongoDB}, and version control with Git/GitHub.
+
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+
+\textbf{Bachelor of Engineering in Information Technology},  
+Dr. D.Y. Patil College of Engineering, Akurdi, Pune \hfill (CGPA: 7.07/10.0) 
+& 2022--2026 \\
+
+Higher Secondary Certificate (HSC), Maharashtra State Board \hfill (70.17\%) 
+& 2022 \\
+
+Secondary School Certificate (SSC), Maharashtra State Board \hfill (85.00\%) 
+& 2020 \\
+
+\end{tabularx}
+
+
+
+
+
+%Experience
+\section{Work Experience}
+\begin{jobshort}{Web Developer Intern}{25 Jan 2025 -- 26 Mar 2025}
+Loginrich Technology And Management PVT. LTD.
+\begin{itemize}[nosep] % removes extra space between items
+    \item Gained hands-on experience in front-end development by building responsive and interactive web applications.
+    \item Worked with HTML, CSS, JavaScript, Bootstrap, and React to create user-friendly interfaces.
+    \item Integrated RESTful APIs to fetch and display dynamic data efficiently.
+    \item Used Git and GitHub for version control and collaborative development.
+\end{itemize}
+\end{jobshort}
+%Projects
+\section{Projects}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Diabetes Prediction}  
+Preprocessed medical datasets using \textbf{NumPy} and \textbf{Pandas}.  
+Applied \textbf{machine learning algorithms} to predict the likelihood of diabetes.  
+Visualized data trends and insights using \textbf{Matplotlib} and \textbf{Seaborn}.  
+    \item \textbf{Crop Yield Prediction}  
+    Processed agricultural datasets using \textbf{NumPy} and \textbf{Pandas}.  
+    Visualized trends with \textbf{Matplotlib} and \textbf{Seaborn}.  
+    Built predictive models to estimate crop yield for data-driven insights. 
+    \item \textbf{Weather App with LLM Integration}  
+    Built a responsive web application with real-time weather forecasts using \textbf{Python (Flask)} and \textbf{RESTful APIs}.  
+    Integrated a \textbf{Large Language Model (LLM)} to provide natural language insights and interactive user queries.  
+    Utilized \textbf{Git/GitHub} for version control and collaborative development.
+    
+
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+%	SKILLS
+%----------------------------------------------------------------------------------------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Programming Languages}  Python,C++, HTML, CSS, JavaScript, SQL,jupyter notebook, \\
+\textbf{Web Development \& Frameworks}  Node.js, Express.js, React\\
+\textbf{AI \& Data Science} LLM, Machine Learning \\
+\textbf{Databases} MySQL, MongoDB \\
+\textbf{Developer Tools} Git, GitHub, VS Code \\
+\textbf{Coursework}  Data Structures and Algorithms, Object-Oriented Programming (OOP),DBMS \\
+\end{tabularx}
+\section{Extra-Curricular Activities}
+\begin{tabularx}{\linewidth}{@{}X@{}}
+Management Lead, Game Development Club (Organized inter-college E-sports events) \;\\
+Photography Head (Led photography initiatives across all departments) \\
+\end{tabularx}
+
+
+
+
+\vfill
+
+\end{document}
